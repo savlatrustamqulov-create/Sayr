@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-dekabr sayri 🎄</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Playfair+Display:ital,wght@1,600&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#f4f2ee;font-family:Fredoka,sans-serif;color:#7a0f1f;overflow-x:hidden}
+  .ekran{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:70px 16px 40px;text-align:center;animation:kirish .6s ease}
+  .ekran.faol{display:flex}
+  @keyframes kirish{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(24px,4vw,38px);font-weight:600}
+  button{font-family:inherit;font-weight:600;border:0;cursor:pointer;border-radius:14px;color:#fff;transition:all .35s cubic-bezier(.3,1.5,.5,1)}
+  button:hover{filter:brightness(1.12)}
+  .tugmalar{display:flex;gap:28px;align-items:center;justify-content:center;width:100%}
+  #ha{background:radial-gradient(circle at 30% 30%,#0a8a52,#05502f);font-size:22px;padding:14px 34px}
+  #yoq{background:#b3121f;font-size:22px;padding:14px 34px;flex-shrink:0}
+  .orqaga{background:#b3121f;font-size:18px;padding:10px 34px}
+
+  /* Chiroqlar */
+  #chiroqlar{position:fixed;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-around;border-top:2px solid #444;z-index:5;pointer-events:none}
+  #chiroqlar i{width:12px;height:18px;margin-top:4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--r);box-shadow:0 0 12px var(--r);animation:yonish 1.4s infinite alternate}
+  @keyframes yonish{to{opacity:.35;box-shadow:none}}
+  /* Qor */
+  .qor{position:fixed;top:-20px;color:#fff;text-shadow:0 0 3px #8aa;pointer-events:none;z-index:6;animation:yogish linear infinite}
+  @keyframes yogish{to{transform:translate(40px,110vh) rotate(360deg)}}
+
+  /* Pingvin */
+  .pingvin{width:170px;animation:sakra 1.6s ease-in-out infinite}
+  @keyframes sakra{50%{transform:translateY(-8px)}}
+  .pingvin img{width:100%}
+
+  #vaqtlar{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .vaqt,.yubor{background:#0b5a3a;font-size:20px;padding:14px 28px;text-decoration:none;color:#fff;border-radius:14px}
+  #joylar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:520px}
+  .joy{background:#fff;color:#7a0f1f;font-size:18px;padding:14px 18px;box-shadow:0 6px 16px #0002}
+  .joy.tanlandi{background:#b3121f;color:#fff}
+  #kod{font:600 30px Fredoka,sans-serif;text-align:center;letter-spacing:8px;width:200px;padding:10px;border:3px solid #b3121f;border-radius:14px;color:#7a0f1f;background:#fff}
+  #kirish{display:flex;flex-direction:column;align-items:center;gap:14px}
+</style>
+</head>
+<body>
+<div id="chiroqlar"></div>
+
+<section class="ekran faol" id="qulf">
+  <div class="pingvin" id="rasm0"></div>
+  <h1>Bu xat faqat sen uchun 🔒</h1>
+  <p id="ishora"></p>
+  <form id="kirish">
+    <input id="kod" type="password" inputmode="numeric" autocomplete="off" aria-label="Kod">
+    <button class="orqaga" type="submit">Ochish</button>
+  </form>
+  <p id="xato"></p>
+</section>
+
+<section class="ekran" id="savol">
+  <div class="pingvin" id="rasm"></div>
+  <h1 id="matn"></h1>
+  <div class="tugmalar">
+    <button id="ha">HA</button>
+    <button id="yoq">YO‘Q</button>
+  </div>
+</section>
+
+<section class="ekran" id="vaqt">
+  <h1>Ura! 🎉 Soat nechada uchrashamiz?</h1>
+  <div class="pingvin" id="rasm2"></div>
+  <div id="vaqtlar"></div>
+</section>
+
+<section class="ekran" id="joy">
+  <h1>Qayerlarga boramiz? 🗺️</h1>
+  <p>Xohlaganingcha tanla</p>
+  <div id="joylar"></div>
+  <button class="orqaga" id="davom">Tayyor</button>
+</section>
+
+<section class="ekran" id="tayyor">
+  <div class="pingvin" id="rasm3"></div>
+  <h1 id="yakun"></h1>
+  <p id="reja"></p>
+  <p>Issiqroq kiyinib ol ❄️</p>
+  <p id="holat"></p>
+  <a class="yubor" id="yubor" target="_blank" rel="noopener" style="display:none">Javobni menga yuborish 💌</a>
+</section>
+
+<script>
+/* ============ SOZLAMALAR ============ */
+// Javob o'zi kelishi uchun shu ikkitasini to'ldir
+const BOT_TOKEN = "";   // @BotFather bergan token
+const CHAT_ID = "";     // o'zingning Telegram ID raqaming
+// Kirish kodi va unga ishora
+const KOD = "1709";
+const ISHORA = "Ishora: birinchi gaplashgan kunimizning kuni va oyi (4 ta raqam)";
+const SAVOLLAR = [
+  "Asalim, 30-dekabr kuni men bilan shahar aylanasanmi? 🎄",
+  "Ozgina aylanib kelamiz, xo‘pmi? 🥺",
+  "Shahar chiroqlari juda chiroyli bo‘lgan...",
+  "Sen bilan yurishni juda xohlayapman ✨",
+  "Issiq choy ham mendan ☕",
+  "Oxirgi imkoniyat, yo‘q dema 🙈"
+];
+const VAQTLAR = ["09:00", "11:00", "13:00", "15:00"];
+const JOYLAR = ["🌳 Park", "🎡 Attraksionlar", "⛸️ Muz maydoni", "🎄 Archa va chiroqlar", "🍕 Tushlik", "📸 Esdalikka rasmga tushish"];
+const GIFLAR = {};
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+
+// Pingvin rasmlari
+function pingvin(holat){
+  if (GIFLAR[holat]) return `<img src="${GIFLAR[holat]}" alt="">`;
+  const koz = holat==="uyat"
+    ? `<path d="M76 86q8-7 16 0M108 86q8-7 16 0" stroke="#222" stroke-width="4" fill="none"/>`
+    : `<circle cx="84" cy="84" r="7"/><circle cx="116" cy="84" r="7"/><circle cx="86" cy="81" r="2.5" fill="#fff"/><circle cx="118" cy="81" r="2.5" fill="#fff"/>`;
+  const qanot = holat==="uyat"
+    ? `<ellipse cx="72" cy="100" rx="17" ry="34" transform="rotate(42 72 100)"/><ellipse cx="128" cy="100" rx="17" ry="34" transform="rotate(-42 128 100)"/>`
+    : `<ellipse cx="46" cy="128" rx="14" ry="34" transform="rotate(28 46 128)"/><ellipse cx="154" cy="128" rx="14" ry="34" transform="rotate(-28 154 128)"/>`;
+  const yurak = holat==="sevgi" ? `<path d="M100 172C50 140 70 108 100 128c30-20 50 12 0 44z" fill="#e8505f"/>` : "";
+  return `<svg viewBox="0 0 200 200" fill="#2d3b55">
+    <ellipse cx="100" cy="118" rx="62" ry="72"/>
+    <ellipse cx="100" cy="130" rx="44" ry="55" fill="#fff"/>
+    <ellipse cx="100" cy="88" rx="44" ry="34" fill="#fff"/>
+    <g fill="#222">${koz}</g>
+    <path d="M90 96h20l-10 13z" fill="#f39c2d"/>
+    <circle cx="66" cy="102" r="8" fill="#f7a8b0"/><circle cx="134" cy="102" r="8" fill="#f7a8b0"/>
+    <path d="M58 62Q92 0 152 40l-12 26Q100 40 58 62z" fill="#c4202f"/>
+    <path d="M56 64q44-26 86 2" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"/>
+    <circle cx="154" cy="42" r="12" fill="#fff"/>
+    <ellipse cx="76" cy="190" rx="18" ry="8" fill="#f39c2d"/><ellipse cx="124" cy="190" rx="18" ry="8" fill="#f39c2d"/>
+    ${qanot}${yurak}</svg>`;
+}
+
+function och(id){
+  document.querySelectorAll(".ekran").forEach(e => e.classList.toggle("faol", e.id===id));
+  scrollTo(0,0);
+}
+$("rasm0").innerHTML = pingvin("oddiy");
+$("ishora").textContent = ISHORA;
+$("kirish").onsubmit = e => {
+  e.preventDefault();
+  if ($("kod").value.trim() === KOD) return och("savol");
+  $("xato").textContent = "Kod notoʻgʻri, yana urinib koʻr 🙈";
+  $("kod").value = "";
+};
+let n = 0;
+$("matn").textContent = SAVOLLAR[0];
+$("rasm").innerHTML = pingvin("oddiy");
+$("rasm2").innerHTML = $("rasm3").innerHTML = pingvin("sevgi");
+
+// YO'Q har bosilganda kichrayadi, 5-marta bosilganda yo'qoladi
+$("yoq").onclick = () => {
+  n++;
+  $("matn").textContent = SAVOLLAR[Math.min(n, SAVOLLAR.length-1)];
+  const ha = $("ha"), yoq = $("yoq");
+  ha.style.fontSize = `min(${22+n*n*3}px, 24vw)`;
+  ha.style.padding = `${14+n*n}px min(${34+n*n*5}px, 10vw)`;
+  yoq.style.fontSize = 22 - n*3 + "px";
+  yoq.style.padding = `${14-n*2}px ${34-n*6}px`;
+  if (n >= 5) yoq.style.display = "none";
+  $("rasm").innerHTML = pingvin("uyat");
+};
+
+// Javobni Telegramga yuborish
+async function javobYubor(v){
+  const xabar = `📍 30-dekabr: ${tanlangan.join(", ")}\n💌 Javob keldi!\n"YO‘Q" bosildi: ${n} marta\nKeyin: HA ❤\nTanlagan vaqti: ${v}`;
+  $("holat").textContent = "Javobing yuborilyapti...";
+  try {
+    if (!BOT_TOKEN || !CHAT_ID) throw new Error("sozlanmagan");
+    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      body: new URLSearchParams({chat_id: CHAT_ID, text: xabar})
+    });
+    if (!r.ok) throw new Error(r.status);
+    $("holat").textContent = "Javobing menga yetib bordi 💌";
+  } catch (e) {
+    // avtomatik yuborilmasa, qo'lda yuborish tugmasi chiqadi
+    $("holat").textContent = "Javobni tugma orqali yubor 👇";
+    $("yubor").href = "https://t.me/share/url?url=" + encodeURIComponent("💌") + "&text=" + encodeURIComponent(xabar);
+    $("yubor").style.display = "inline-block";
+  }
+}
+$("ha").onclick = () => och("vaqt");
+
+let vaqtTanlov = "";
+const tanlangan = [];
+VAQTLAR.forEach(v => {
+  const b = document.createElement("button");
+  b.className = "vaqt";
+  b.textContent = v;
+  b.onclick = () => { vaqtTanlov = v; och("joy"); };
+  $("vaqtlar").append(b);
+});
+JOYLAR.forEach(j => {
+  const b = document.createElement("button");
+  b.className = "joy";
+  b.textContent = j;
+  b.onclick = () => {
+    const i = tanlangan.indexOf(j);
+    i < 0 ? tanlangan.push(j) : tanlangan.splice(i, 1);
+    b.classList.toggle("tanlandi", i < 0);
+    $("davom").textContent = "Tayyor";
+  };
+  $("joylar").append(b);
+});
+$("davom").onclick = () => {
+  if (!tanlangan.length) return $("davom").textContent = "Kamida bitta joy tanla 🙂";
+  $("yakun").textContent = `Kelishdik! 30-dekabr, soat ${vaqtTanlov} ❤`;
+  $("reja").textContent = tanlangan.join(", ");
+  och("tayyor");
+  javobYubor(vaqtTanlov);
+};
+
+// Chiroqlar va qor
+for (let k=0;k<24;k++){
+  const c = document.createElement("i");
+  c.style.setProperty("--r", ["#e53935","#19a866","#f5a623"][k%3]);
+  c.style.animationDelay = (k%3)*.4+"s";
+  $("chiroqlar").append(c);
+}
+for (let k=0;k<45;k++){
+  const q = document.createElement("div");
+  q.className = "qor";
+  q.textContent = k%4 ? "●" : "❄";
+  q.style.cssText = `left:${Math.random()*100}vw;font-size:${5+Math.random()*10}px;animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;
+  document.body.append(q);
+}
+</script>
+</body>
+</html>
